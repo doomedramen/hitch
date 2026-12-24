@@ -17,7 +17,7 @@ All notable changes to Hitch are recorded here, in the style of
 
 Every mutation now explains itself as `INTENT → PLAN → APPLY → RESULT`, and every
 display of "what is in this environment" reads one model instead of re-deriving
-it. See [`docs/architecture/explainable-operations.md`](docs/architecture/explainable-operations.md).
+it. See [`docs/architecture.md`](docs/architecture.md).
 
 ### Added
 
@@ -29,7 +29,7 @@ it. See [`docs/architecture/explainable-operations.md`](docs/architecture/explai
 - `--json` on fourteen commands (`rebuild`, `promote`, `demote`, `release`,
   `lock`, `unlock`, `set`, `add`, `remove`, `cleanup`, `approvals approve`,
   `status`, `why`, `log`): one document on stdout, everything else on stderr.
-  Schema in [`docs/architecture/json-schema.md`](docs/architecture/json-schema.md).
+  Schema in [`docs/features/json-output.md`](docs/features/json-output.md).
 - `--dry-run` on `add`, `remove`, `set`, `promote`, `demote`, `rebuild` and
   `release`, which print the plan and change nothing; `hitch cleanup` previews
   by default and deletes only with `--apply`.

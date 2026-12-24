@@ -148,7 +148,7 @@ The plan's parts:
   `current` is `null` when there is nothing yet, and for a release: the target is a
   shared branch the release merges into, not a composition, so its before-state
   would only restate the target's name; read `proposed` and `effects` instead.
-* `fingerprint` — what the plan depended on; see `explainable-operations.md`.
+* `fingerprint` — what the plan depended on; see [`architecture.md`](../architecture.md).
 * `compositions` — for builds, one entry per branch: included, held (with the
   partner and files) or replayed.
 * `effects` — what applying would change. `unaffected` — what it will not touch.

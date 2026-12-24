@@ -306,12 +306,15 @@ hitch/
 │   ├── utils/           # Git/GitHub plumbing, composition, publishing, locks
 │   └── types.rs         # hitch.json schema
 ├── crates/
-│   └── hitch-desktop/   # Tauri + React desktop GUI (separate; currently does
-│                        #   not compile against the core, see AGENTS.md)
+│   └── hitch-desktop/   # Tauri + React desktop GUI (see AGENTS.md)
 ├── tests/               # Integration, scenario and unit tests, and the harness
 ├── docs/
-│   ├── architecture/    # explainable-operations.md, json-schema.md
-│   └── superpowers/     # Implementation plans
+│   ├── architecture.md  # How it is built; start here
+│   ├── features/        # What each feature must do (json-output.md)
+│   ├── decisions/       # Decisions and the procedure for making them
+│   └── superpowers/     # Finished implementation plans
+├── tickets/             # Every piece of work, by state
+├── .loop/               # The loop: rules, config, role briefs
 ├── .github/workflows/   # CI/CD configurations
 ├── lefthook.yml         # Git hooks configuration
 ├── justfile             # Development commands
@@ -320,9 +323,12 @@ hitch/
 └── Cargo.toml           # Project configuration
 ```
 
-New to the codebase? Read [`docs/architecture/explainable-operations.md`](docs/architecture/explainable-operations.md) first.
+New to the codebase? Read [`docs/architecture.md`](docs/architecture.md) first.
 
 ## 🤝 Contributing
+
+Maintainers and their agents work through the loop: see [`.loop/LOOP.md`](.loop/LOOP.md).
+For outside contributions:
 
 1. Fork the repository
 2. Create a feature branch

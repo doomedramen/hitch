@@ -135,7 +135,7 @@ hitch completion bash > /etc/bash_completion.d/hitch  # Shell completions
 ## Global Flags
 - `--verbose` - Print detailed step-by-step logs
 - `--no-push` - Never touch the remote (skips metadata pushes and remote branch replacement)
-- `--json` - One machine-readable document on stdout, all prose on stderr. Supported by `rebuild`, `promote`, `demote`, `release`, `lock`, `unlock`, `set`, `add`, `remove`, `cleanup`, `approvals approve`, `status`, `why`, `log`; any other command prints nothing on stdout. Mutations emit `{schema_version, plan, receipt}` (`receipt` is `null` for `--dry-run`); `status`/`why`/`log` emit `{schema_version, <view>}`. Needs `--yes` on a mutating command or it exits 1 without changing anything. Schema: `docs/architecture/json-schema.md`
+- `--json` - One machine-readable document on stdout, all prose on stderr. Supported by `rebuild`, `promote`, `demote`, `release`, `lock`, `unlock`, `set`, `add`, `remove`, `cleanup`, `approvals approve`, `status`, `why`, `log`; any other command prints nothing on stdout. Mutations emit `{schema_version, plan, receipt}` (`receipt` is `null` for `--dry-run`); `status`/`why`/`log` emit `{schema_version, <view>}`. Needs `--yes` on a mutating command or it exits 1 without changing anything. Schema: `docs/features/json-output.md`
 - `--dry-run` (per command) - Print the plan and change nothing. On `add`, `remove`, `set`, `promote`, `demote`, `rebuild`, `release`. `lock`/`unlock` have none; `cleanup` previews unless given `--apply`
 - `--yes` / `-y` - Answer "yes" to every confirmation prompt (also `HITCH_YES=1`)
 

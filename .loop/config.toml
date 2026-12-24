@@ -1,0 +1,47 @@
+# Settings for the loop in this project. Written by loop-init; edit by hand at any time.
+
+[project]
+kind = "existing"  # "new" or "existing" (a codebase that was here before the loop)
+
+# The checks. Every one that is set must pass before a ticket is merged.
+[commands]
+build = "just build"
+test = "just test"
+lint = "just format-check && just lint"
+run = "just run-with status"  # starts the project so a person can look at it
+
+# Commands that must not run twice at once on this machine.
+[heavy]
+queue = "agentq"  # "agentq", "pueue", or "none" (then max_parallel is treated as 1)
+commands = ["build", "test"]  # names from [commands], for example ["run", "test"]
+prefix = "agentq run -g heavy --"  # put in front of a heavy command, for example "agentq run -g heavy --"
+
+[loop]
+max_parallel = 2        # implementers working at the same time
+research_every = 4      # every fourth turn is a research turn
+max_rejections = 3      # times a review or merge sends a ticket back before it is parked
+push = true             # the merger pushes main after each merge
+human_review = false    # true: merged tickets wait in review/ for the human
+pause_at_milestone = true
+
+# What this machine can capture for a milestone review pack.
+[capture]
+tools = ["terminal-output", "browser-screenshot"]  # for example ["browser-screenshot", "screen-recording"]
+
+# One section per harness that has opened this project. Family names only, never a
+# version: a family name means the newest model of that family. `effort` is left out on
+# a harness that has no such setting.
+#
+# [harness.<name>.roles]
+# orchestrator = { model = "", effort = "" }
+# implementer  = { model = "", effort = "" }
+# reviewer     = { model = "", effort = "" }
+# merger       = { model = "", effort = "" }
+# researcher   = { model = "", effort = "" }
+
+[harness.claude-code.roles]
+orchestrator = { model = "sonnet", effort = "medium" }
+implementer  = { model = "sonnet", effort = "high" }
+reviewer     = { model = "opus", effort = "high" }
+merger       = { model = "sonnet", effort = "low" }
+researcher   = { model = "sonnet", effort = "high" }

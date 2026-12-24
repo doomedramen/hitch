@@ -457,7 +457,7 @@ Exit 2 is for pipelines that want to warn on a held branch without failing the b
 
 ### For scripts
 
-Add `--json` for a machine-readable document on stdout (everything else goes to stderr). Because it never prompts, a mutating command needs `--yes` as well, or it exits 1 and changes nothing. See [`docs/architecture/json-schema.md`](docs/architecture/json-schema.md).
+Add `--json` for a machine-readable document on stdout (everything else goes to stderr). Because it never prompts, a mutating command needs `--yes` as well, or it exits 1 and changes nothing. See [`docs/features/json-output.md`](docs/features/json-output.md).
 
 Or see current conflicts:
 

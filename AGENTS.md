@@ -43,34 +43,21 @@ must not come back. The UI's JSON contract (field names, the `key: value` overvi
 text) is held by those adapters. CI gate: `just desktop-check`.
 
 Read `README.md` for the user-facing model and `SKILL.md` for the condensed
-agent-facing command reference. `docs/architecture/explainable-operations.md` is
+agent-facing command reference. `docs/architecture.md` is
 the newcomer-facing tour of Desired/Actual/Proposed, plans and receipts, and the
 one-composition rule (this file is its detailed counterpart), and
-`docs/architecture/json-schema.md` documents every `--json` envelope with real
+`docs/features/json-output.md` documents every `--json` envelope with real
 output. `CHANGELOG.md` carries the user-visible changes and migration notes. `docs/merge-conflict-handling-plan.md` is the
 active design doc for the conflict-handling system (isolated rebuilds,
 eject-and-continue policy, `hitch resolve`) — check its
 "Implementation status" section before assuming a phase is done or before
 starting related work.
 
-`docs/superpowers/plans/2026-09-25-explainable-ux-program.md` is the master
-plan for the explainable-UX program: turning mutations into
-`INTENT → PLAN → APPLY → RESULT` so every one can explain itself. It
-implements `docs/explainable-ux-spec.md` (a verbatim copy of the author's
-original spec, sections 1–42) in ten phases, P0–P10. Read the master plan's
-**Global Constraints** before touching any code under it — they encode which
-line numbers are load-bearing and why. Two scope decisions differ from the
-spec's own §29: `crates/hitch-desktop` (spec §20–§26, M9/M10/M11) is deferred
-to a separate repair stream, and the broken-`main` CI repair is handled
-independently of this program. The program is complete (P0–P10); further work is outside it. The master plan's
-"Program closed" section lists the open items and the next decision (merging
-`explainable-ux` into `main`, which is the user's).
-
-**The program lives on the `explainable-ux` branch, not `main`.** It forked from
-`main` at `5d81fb2` and `main` is meant to stay exactly there for its duration —
-don't rebase it forward, don't cherry-pick phase commits onto it, don't "just
-land this one bit." The branch's "Where this work lives" section in the master
-plan carries the commit list and the standing check that `crates/` is untouched.
+`docs/explainable-ux-spec.md` and `docs/superpowers/plans/` are the history of the
+explainable-UX program (`INTENT → PLAN → APPLY → RESULT`), complete and shipped in
+v2.0. They are background, not requirements, and paths in them are as of when they
+were written. The "Program closed" section of
+`docs/superpowers/plans/2026-09-25-explainable-ux-program.md` lists its open items.
 
 ## Build, test, lint
 
@@ -143,7 +130,7 @@ covered.
   them as sets, both directions, against the command files in `src/commands/`
   that actually reach `emit_json`/`emit_plan`/`emit_receipt` — so neither a
   dropped command nor an invented one survives. The same file also parses the
-  command bullets in `docs/architecture/json-schema.md` and compares them with the
+  command bullets in `docs/features/json-output.md` and compares them with the
   comment's list, so that document cannot drift either; changing the list means
   changing both. The three read-only ones use a
   **one-half envelope**, `{"schema_version": 1, "<view>": …}`, not the
@@ -154,7 +141,7 @@ covered.
   documents and fails on any `PascalCase` token, so a new enum cannot forget the
   rename. The `plan`/`receipt` halves of a mutation still spell `kind`, `intent`,
   `effects` and `outcome` with their Rust variant names (`"Applied"`,
-  `"MetadataChange"`); `json-schema.md` says so, and changing it is a
+  `"MetadataChange"`); `json-output.md` says so, and changing it is a
   `schema_version` question.
 - `src/commands/*.rs` — one file per CLI command/subcommand, thin: arg
   parsing (`clap::Args` struct) + orchestration. Business logic belongs in
@@ -358,7 +345,7 @@ covered.
   `tests/integration/*_tests.rs` is one file per command, `tests/unit/*` for
   pure-function tests. Follow the existing naming pattern:
   `test_<command>_<scenario>`.
-- `docs/superpowers/plans/` — house-format implementation plans (header block,
+- `docs/superpowers/plans/` — finished implementation plans (header block,
   Global Constraints, `### Task N` with **Files**/**Interfaces** and checkbox
   steps). The explainable-UX program's master plan and its phase plans live
   here; P0's scenario-inventory table and behavioural-oracle tables are the
@@ -1447,3 +1434,15 @@ carries `lock_purpose: Operation`, and the reader collapses every operation
 lock as a normal bracket, so neither the lock nor the later manual unlock
 appears. The reader cannot tell a stuck one from a bracket; fixing it needs a
 marker written at unlock time (P10).
+
+## The loop
+
+This project is built with the loop: work is done by agents, ticket by ticket, against
+living docs. Read [`.loop/LOOP.md`](.loop/LOOP.md) before any work; its numbered rules
+apply to every change, whoever makes it.
+
+- What to build and why: [`docs/README.md`](docs/README.md). Docs win over code.
+- What comes next: [`ROADMAP.md`](ROADMAP.md). Where things stand: [`STATUS.md`](STATUS.md).
+- Every piece of work is a ticket: [`tickets/README.md`](tickets/README.md).
+- A question the docs do not answer: [`docs/decisions/README.md`](docs/decisions/README.md).
+- Commands, settings and the model for each role: `.loop/config.toml`.

@@ -283,7 +283,7 @@ easy to get subtly wrong.
    output may not name mechanism (SHAs, refs, "journal", "fingerprint"): extend
    the scenario in `tests/integration/terminology_tests.rs`.
 6. **JSON.** If the command honours `--json`, name it in the `--json` doc comment
-   in `src/cli.rs` and in `docs/architecture/json-schema.md`; a test compares
+   in `src/cli.rs` and in `docs/features/json-output.md`; a test compares
    both lists to the commands that actually emit a document.
 7. **Tests.** A plan test, a stale-plan test, a refusal test that asserts the
    repository did not move, and, if it publishes, an abort point and a crash

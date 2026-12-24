@@ -19,3 +19,7 @@ coverage-report.txt
 /crates/hitch-desktop/src-tauri/target/
 /crates/hitch-desktop/src-tauri/gen/
 /crates/hitch-desktop/src-tauri/.tauri/
+
+# The loop: local to this machine
+.loop/worktrees/
+.loop/state.toml
