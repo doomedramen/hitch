@@ -16,21 +16,28 @@ so every track gets its share. Add, change or remove tracks freely. Each track s
 - **Looking for**: what a useful finding would be.
 - **Last run**: the date of its last research turn. The researcher keeps this current.
 
-### References
+### Similar tools
 
 - **Kind**: outside
-- **Look at**: projects similar to this one. <Name them.>
-- **Looking for**: ideas worth borrowing, and how others solved problems this project
-  has ahead of it.
+- **Look at**: Graphite, git-town, GitHub merge queue, Mergify, GitLab merge trains.
+- **Looking for**: how a newcomer gets started, how clashes are shown, and which words they
+  use for several features sharing one environment.
 - **Last run**: never
 
-### Audit
+### Being a new user
 
 - **Kind**: inside
-- **Look at**: this project as it is now. Run it, use it the way a user would, look at
-  it, and read the code of the areas that changed most recently.
-- **Looking for**: anything wrong or weak: defects, things that look or feel off, rough
-  edges, slow spots, code that will cause trouble later.
+- **Look at**: the current version, used by following README.md exactly in a fresh repository,
+  one with a long-lived `dev`, and a teammate's clone. Make the obvious mistakes.
+- **Looking for**: steps that block or confuse, and advice that does not work when followed.
+- **Last run**: 2026-12-24
+
+### Rough team use
+
+- **Kind**: inside
+- **Look at**: several people working on one repository at once: clashes, interrupted commands,
+  old clones, stray commits, and the code that changed most recently.
+- **Looking for**: lost work, wrong success messages, and repositories that cannot recover.
 - **Last run**: never
 
 ## Topics
@@ -46,4 +53,7 @@ One line per finding, newest first: the date, the track or topic, the question, 
 link to the finding. Read this before starting, so that research builds on what is
 known and does not repeat it.
 
-- (none yet)
+- 2026-12-24, topic: does a clash fixed with `hitch resolve` last?
+  [Finding](2026-12-24-reliability-of-resolving-in-the-environment.md).
+- 2026-12-24, Being a new user: where does a new team get stuck in the first hour?
+  [Finding](2026-12-24-first-hour-walkthrough.md).

@@ -26,7 +26,7 @@ disagree, the docs are right (L1).
 | [`../AGENTS.md`](../AGENTS.md) | The detailed architecture map, conventions and gotchas for working in the code. |
 | [`../README.md`](../README.md), [`../SKILL.md`](../SKILL.md) | The user guide and the condensed command reference. |
 | [`../DEVELOPMENT.md`](../DEVELOPMENT.md) | Development setup, CI and the release process. |
-| [`merge-conflict-handling-plan.md`](merge-conflict-handling-plan.md) | Design of the conflict-handling system. Cited from source comments. |
+| [`merge-conflict-handling-plan.md`](merge-conflict-handling-plan.md) | The original design of conflict handling. Partly overturned by the [2026-12-24 decision](decisions/2026-12-24-clashes-are-fixed-in-the-branches.md). Cited from source comments. |
 | [`github-pr-workflow-plan.md`](github-pr-workflow-plan.md) | Design of the GitHub pull request workflow (`hitch pr`, `hitch doctor`). |
 | [`hitch-setup-commands-plan.md`](hitch-setup-commands-plan.md) | Plan for the `hitch setup` command family. |
 
@@ -42,7 +42,18 @@ History, not requirements. Paths in these are as of when they were written:
 
 The values a ticket's `area` field may take. Add an area here before using it.
 
-- <area>
+- `environments`: init, add, set, remove, lock, unlock
+- `promote`: promote, demote
+- `rebuild`: composing and publishing an environment, recovery
+- `release`
+- `conflicts`: conflicts, resolve
+- `inspection`: status, why, log, tree
+- `approvals`
+- `github`: pr, setup, guard, doctor
+- `housekeeping`: cleanup, push, branch, completion, global flags, JSON output
+- `docs`: README, guides, install instructions
+- `delivery`: CI, releases, supported systems
+- `desktop`
 
 ## Writing a doc
 

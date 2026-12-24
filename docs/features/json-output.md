@@ -66,7 +66,7 @@ Exit codes are the same with and without `--json`.
 | 1 | Failure: a refusal, a stale plan, a failed operation |
 | 2 | **Applied with held branches** (`rebuild`, including a `--dry-run` that would hold). The document is still printed in full. A command-line usage error from the parser also exits 2, with nothing on stdout |
 
-`--json` **without `--yes`** on a mutating command that needs confirmation exits
+`--json` **without `--yes`** on any mutating command exits
 **1** with the reason on stderr and nothing on stdout, and nothing is changed.
 It never prompts: a program that blocks on a terminal read is the failure this
 flag exists to remove. Add `--yes` (or set `HITCH_YES=1`), or use `--dry-run` to
@@ -387,3 +387,15 @@ When Hitch cannot know (an environment with no build record), `membership` is
 `unrecorded` (no build record could be proved to belong to that rebuild).
 `truncated` is `true` when `--limit` cut the history short; `skipped` lists
 history commits that could not be read, so a partial log is never silent.
+
+## Differs from the decisions
+
+The decisions of 2026-12-24 change this contract. The text above describes the code today and
+changes with the ticket that builds each one.
+
+- `resolution_keys` and the replayed branches go away with saved resolutions
+  ([decision](../decisions/2026-12-24-clashes-are-fixed-in-the-branches.md)).
+- A failed push makes the command exit 1, and the document still says what was applied
+  ([decision](../decisions/2026-12-24-ask-once-before-pushing.md)).
+- Values get one spelling before 3.0
+  ([decision](../decisions/2026-12-24-contracts-may-break-until-the-freeze.md)).

@@ -274,7 +274,8 @@ easy to get subtly wrong.
    receipt assembly; if your operation composes an environment, call
    `rebuild_environment_gated`, which already gets the plan, gate, apply and
    anchor-discard ordering right.
-4. **Command.** A thin file in `src/commands/`: pre-checks, `with_auto_stash`,
+4. **Command.** A thin file in `src/commands/`: pre-checks, `with_auto_stash`
+   (being removed: [decision](decisions/2026-12-24-no-automatic-stash.md)),
    `with_locked_env`, plan, `confirm_plan`, apply, `emit_receipt` (or
    `emit_plan` alone for `--dry-run`). Register it in `src/commands/mod.rs`,
    `src/cli.rs` and both matches in `src/main.rs`. A command with no plan has no
