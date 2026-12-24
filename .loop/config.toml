@@ -12,9 +12,9 @@ run = "just run-with status"  # starts the project so a person can look at it
 
 # Commands that must not run twice at once on this machine.
 [heavy]
-queue = "agentq"  # "agentq", "pueue", or "none" (then max_parallel is treated as 1)
+queue = "qrun"  # "qrun" or "none" (then max_parallel is treated as 1)
 commands = ["build", "test"]  # names from [commands], for example ["run", "test"]
-prefix = "agentq run -g heavy --"  # put in front of a heavy command, for example "agentq run -g heavy --"
+prefix = "qrun run -g heavy --"  # put in front of a heavy command, for example "qrun run -g heavy --"
 
 [loop]
 max_parallel = 2        # implementers working at the same time
